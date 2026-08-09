@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai Kalyani Yerrasani | AI/ML Engineer, Perception &amp; Sensor Fusion</title>
+<meta name="description" content="AI/ML engineer working on radar and LiDAR perception, sensor fusion and computer vision. Based in Germany, open to relocating.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAED;
+  --surface:#FAFBFC;
+  --ink:#14181E;
+  --muted:#5A6472;
+  --line:#CDD3DA;
+  --lidar:#1F4FFF;
+  --radar:#E1007A;
+  --fused:#7A2BE8;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em;margin:0}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:0.10em;text-transform:uppercase}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:40;background:rgba(232,234,237,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:20px}
+.bar .who{color:var(--muted)}
+.bar nav{display:flex;gap:22px}
+.bar nav a{text-decoration:none;color:var(--muted);transition:color .18s}
+.bar nav a:hover{color:var(--fused)}
+@media(max-width:720px){.bar nav a.opt{display:none}}
+
+/* ---------- hero ---------- */
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center;min-height:calc(100vh - 56px);padding-top:56px;padding-bottom:56px}
+.eyebrow{color:var(--muted);margin-bottom:26px;display:block}
+.hero h1{font-size:clamp(42px,6.4vw,82px);line-height:0.98;letter-spacing:-0.035em}
+.hero h1 span{display:block}
+.hero h1 .last{color:var(--muted)}
+.lede{margin:26px 0 0;max-width:44ch;color:#28303A}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:30px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;padding:12px 22px;border:1px solid var(--ink);border-radius:2px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.10em;text-transform:uppercase;transition:background .18s,color .18s,border-color .18s}
+.btn.solid{background:var(--ink);color:var(--surface)}
+.btn.solid:hover{background:var(--fused);border-color:var(--fused)}
+.btn.ghost:hover{border-color:var(--fused);color:var(--fused)}
+
+.scene{position:relative}
+canvas#cloud{width:100%;height:520px;display:block}
+.legend{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.legend .l{background:var(--lidar)}
+.legend .r{background:var(--radar)}
+.legend .f{background:none;border:1px solid var(--fused);border-radius:0}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:28px}
+  canvas#cloud{height:330px}
+}
+
+/* ---------- sections ---------- */
+section{border-bottom:1px solid var(--line)}
+section .wrap{padding-top:84px;padding-bottom:84px}
+.head{display:flex;align-items:baseline;gap:18px;margin-bottom:40px}
+.head h2{font-size:clamp(26px,3.2vw,38px)}
+.head .tag{color:var(--muted)}
+.rule{flex:1;height:1px;background:var(--line)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.about p{margin:0 0 18px}
+.about p:last-child{margin-bottom:0}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:0}}
+
+/* work */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--line);border-radius:2px;padding:26px 26px 22px;transition:border-left-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-left-color:var(--fused);transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,24,30,.07)}
+.card .when{color:var(--muted);display:block;margin-bottom:12px}
+.card h3{font-size:21px;line-height:1.25;margin-bottom:12px}
+.card p{margin:0;font-size:15.5px;color:#2C333D}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.tags span{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:2px}
+.card.lead{grid-column:1/-1;border-left-color:var(--fused)}
+.card.lead h3{font-size:25px}
+@media(max-width:820px){.work{grid-template-columns:1fr}}
+
+/* experience */
+.job{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:none;padding-top:0}
+.job .when{color:var(--muted)}
+.job h3{font-size:20px;margin-bottom:4px}
+.job .org{color:var(--muted);font-size:15.5px;margin:0 0 12px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:7px;font-size:15.5px;color:#2C333D}
+.job li:last-child{margin-bottom:0}
+@media(max-width:820px){.job{grid-template-columns:1fr;gap:10px}}
+
+/* skills */
+.skill{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:22px 0;border-top:1px solid var(--line)}
+.skill:first-of-type{border-top:none}
+.skill .k{color:var(--muted)}
+.skill .v{font-size:16px;color:#2C333D}
+@media(max-width:820px){.skill{grid-template-columns:1fr;gap:8px}}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.edu h3{font-size:20px;margin-bottom:4px}
+.edu .org{color:var(--muted);font-size:15.5px;margin:0 0 10px}
+.edu p{margin:0;font-size:15.5px;color:#2C333D}
+.certs{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.certs ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.certs li{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:#2C333D;background:var(--surface);border:1px solid var(--line);padding:6px 11px;border-radius:2px}
+@media(max-width:820px){.edu{grid-template-columns:1fr;gap:28px}}
+
+/* contact */
+.contact .wrap{padding-top:84px;padding-bottom:64px}
+.contact h2{font-size:clamp(30px,4.6vw,54px);max-width:16ch;line-height:1.02}
+.contact p{max-width:46ch;margin:20px 0 0;color:#28303A}
+.lines{margin-top:44px;border-top:1px solid var(--line)}
+.line{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 2px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding-left .2s,color .2s}
+.line:hover{padding-left:12px;color:var(--fused)}
+.line .val{font-family:"Archivo",sans-serif;font-weight:500;font-size:18px}
+.line .arrow{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+.line:hover .arrow{color:var(--fused)}
+footer{padding:26px 0 40px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+a:focus-visible,.line:focus-visible{outline:2px solid var(--fused);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="mono who">Sai Kalyani Yerrasani</span>
+    <nav class="mono">
+      <a class="opt" href="#work">Work</a>
+      <a class="opt" href="#experience">Experience</a>
+      <a class="opt" href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow mono">AI/ML Engineer &middot; Perception &amp; Sensor Fusion</span>
+      <h1><span>Sai Kalyani</span><span class="last">Yerrasani</span></h1>
+      <p class="lede">I teach machines to see. Right now that means fusing 4D radar and LiDAR point clouds into object detection models that hold up outside the lab.</p>
+      <div class="hero-meta mono">
+        <span>Bielefeld, Germany</span>
+        <span>Open to relocating</span>
+        <span>English C2 &middot; German A2</span>
+      </div>
+      <div class="cta">
+        <a class="btn solid" href="#work">See the work</a>
+        <!-- Put your CV file next to this page and name it cv.pdf -->
+        <a class="btn ghost" href="cv.pdf">Download CV</a>
+      </div>
+    </div>
+    <div class="scene">
+      <canvas id="cloud" aria-label="Animated visualisation of a fused radar and LiDAR point cloud with detected objects"></canvas>
+      <div class="legend mono">
+        <span><i class="l"></i>LiDAR returns</span>
+        <span><i class="r"></i>Radar returns</span>
+        <span><i class="f"></i>Fused detection</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap rv">
+    <div class="head"><h2>About</h2><span class="rule"></span><span class="tag mono">3+ years</span></div>
+    <div class="about">
+      <div>
+        <p>I am a Master's student in AI Software Development at TH Ostwestfalen-Lippe, and I work at the Institute for Industrial Information Technology building radar and LiDAR perception pipelines. Before Germany I spent two years in cloud and enterprise engineering at IBM Kyndryl in Bengaluru, which is where I learned that shipping something reliable matters more than shipping something clever.</p>
+        <p>What I enjoy most is the messy part: a sensor that disagrees with another sensor, a model that scores well on paper and fails on the road, a pipeline that breaks only on Tuesdays. I would rather debug my way to a robust answer than patch my way to a quick one.</p>
+      </div>
+      <div>
+        <p>Most of my work sits between research and engineering. I read the paper, then I have to make it run on a CUDA GPU, inside Docker, on data that nobody cleaned. I have built full pipelines end to end: data alignment, training, evaluation against single sensor baselines, and the documentation that lets someone else reproduce it.</p>
+        <p>I also like owning things alone when that is what a project needs. GrowSmart OS, my IoT and ML vertical farming system, went from an idea to a deployed prototype with me handling scope, architecture, hardware and stakeholders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap rv">
+    <div class="head"><h2>Selected work</h2><span class="rule"></span><span class="tag mono">Five projects</span></div>
+    <div class="work">
+
+      <article class="card lead">
+        <span class="when mono">Apr 2026 &rarr; Present &middot; Master's thesis</span>
+        <h3>LiDAR and radar fusion for object detection (Monocab)</h3>
+        <p>An end to end research project on fusing 4D radar and LiDAR point clouds for deep learning based detection. I handle the spatial and temporal alignment of both modalities, convert them into heatmap and pseudo image representations, and test fusion strategies across several architectures. Every variant is measured against single sensor baselines on accuracy, robustness and inference speed, and written up so the next person can rerun it.</p>
+        <div class="tags"><span>PyTorch</span><span>CUDA</span><span>4D Radar</span><span>LiDAR</span><span>Point clouds</span><span>Sensor fusion</span><span>Model evaluation</span></div>
+      </article>
+
+      <article class="card">
+        <span class="when mono">Apr 2025 &rarr; Mar 2026 &middot; Solo build</span>
+        <h3>GrowSmart OS</h3>
+        <p>An IoT and ML monitoring system for vertical farming that I led from concept to deployed prototype. Raspberry Pi, sensors, pumps and relays run under one control system with a real time dashboard. I defined the scope, the architecture and the evaluation criteria, and handled all technical coordination myself.</p>
+        <div class="tags"><span>Python</span><span>Raspberry Pi</span><span>Edge computing</span><span>Machine learning</span><span>Dashboard</span><span>Automation</span></div>
+      </article>
+
+      <article class="card">
+        <span class="when mono">2025 &rarr; 2026 &middot; Computer vision</span>
+        <h3>ZED 2i multi-mode 3D detection</h3>
+        <p>Five standalone detection modules on the Stereolabs ZED 2i: 2D boxes, 3D localisation in real world X/Y/Z, multi object tracking, custom model detection and person only detection. I fed a custom trained YOLO model's boxes into the ZED depth pipeline so flat 2D detections gained true spatial position, then checked calibration quality through reprojection error analysis before anything went downstream.</p>
+        <div class="tags"><span>ZED SDK</span><span>TensorRT</span><span>OpenCV</span><span>YOLO</span><span>Stereo vision</span><span>Calibration</span></div>
+      </article>
+
+      <article class="card">
+        <span class="when mono">Mar 2026 &rarr; Jun 2026 &middot; LLM</span>
+        <h3>RAG document chatbot</h3>
+        <p>Upload a document, ask it questions, get answers grounded in the document rather than in model memory. Content is chunked, embedded and indexed in FAISS, and the closest chunks go to the LLM as context. The embedding model, vector store and LLM each sit behind their own module, so any of the three can be swapped without touching the Streamlit interface.</p>
+        <div class="tags"><span>Streamlit</span><span>OpenAI API</span><span>FAISS</span><span>Embeddings</span><span>Semantic search</span><span>RAG</span></div>
+      </article>
+
+      <article class="card">
+        <span class="when mono">2026 &middot; Tooling</span>
+        <h3>YOLOv8 vehicle detection CLI</h3>
+        <p>A command line detection tool built on pretrained YOLOv8 that runs on a single image, a folder, a video file or a live webcam feed, and filters COCO output down to vehicle classes. Adjustable confidence threshold, annotated boxes with scores, automatic saving of results, and a documented path for fine tuning on a custom labelled dataset.</p>
+        <div class="tags"><span>Ultralytics YOLOv8</span><span>OpenCV</span><span>COCO</span><span>CLI</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap rv">
+    <div class="head"><h2>Experience</h2><span class="rule"></span><span class="tag mono">Germany &amp; India</span></div>
+
+    <div class="job">
+      <span class="when mono">Apr 2025 &rarr; Present<br>Lemgo, Germany</span>
+      <div>
+        <h3>AI/ML Engineer, Intelligent Systems and Automation</h3>
+        <p class="org">Institut f&uuml;r industrielle Informationstechnik, TH Ostwestfalen-Lippe</p>
+        <ul>
+          <li>Build radar and LiDAR based detection and semantic segmentation pipelines across the full development lifecycle, which lifted object detection accuracy on our benchmarks.</li>
+          <li>Mix synthetic CARLA data with real world multimodal datasets during training so models stay robust when conditions change.</li>
+          <li>Develop and validate optimisation algorithms for PyTorch models on CUDA GPUs to bring inference cost down.</li>
+          <li>Coordinate technical interfaces between researchers and engineers across the sensor, simulation and evaluation workstreams.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <span class="when mono">Apr 2022 &rarr; Jul 2023<br>Bengaluru, India</span>
+      <div>
+        <h3>Associate Technical Engineer</h3>
+        <p class="org">IBM Kyndryl</p>
+        <ul>
+          <li>Ran Azure based backup and cloud hosted ML services for enterprise clients, resolving incidents and pulling the right teams together to keep systems reliable.</li>
+          <li>Used Java and cloud infrastructure knowledge to troubleshoot production issues and support monitoring of distributed systems.</li>
+          <li>Wrote the technical documentation that turned operational requirements into procedures other people could actually follow.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <span class="when mono">Sep 2021 &rarr; Jan 2022<br>Delhi, India</span>
+      <div>
+        <h3>AWS Cloud Engineer, internship</h3>
+        <p class="org">F13 Technologies</p>
+        <ul>
+          <li>Supported cloud infrastructure automation and monitoring across EC2, S3 and RDS, and helped write and test infrastructure scripts. My first real exposure to a software lifecycle with other people in it.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap rv">
+    <div class="head"><h2>Skills</h2><span class="rule"></span><span class="tag mono">What I reach for</span></div>
+
+    <div class="skill"><span class="k mono">Languages</span><span class="v">Python, Java, SQL</span></div>
+    <div class="skill"><span class="k mono">Machine learning</span><span class="v">PyTorch, deep learning, CNN perception models, YOLOv8, model training and fine tuning, optimisation algorithms, data preprocessing, evaluation with precision, recall, F1, IoU and mAP</span></div>
+    <div class="skill"><span class="k mono">Perception &amp; fusion</span><span class="v">4D radar processing, LiDAR and point clouds, radar to LiDAR fusion, stereo vision and depth estimation with the ZED SDK, camera calibration, target detection and tracking, semantic segmentation, OpenCV, CARLA, ROS 2, RViz</span></div>
+    <div class="skill"><span class="k mono">LLM &amp; retrieval</span><span class="v">Retrieval augmented generation, embeddings, FAISS vector search, OpenAI API, Streamlit</span></div>
+    <div class="skill"><span class="k mono">Cloud &amp; DevOps</span><span class="v">AWS (EC2, S3, RDS), Microsoft Azure, Google Cloud, Docker, Git, GitLab, CI/CD, Linux</span></div>
+    <div class="skill"><span class="k mono">Ways of working</span><span class="v">Full lifecycle development, solution architecture, requirements analysis, prototyping and iterative evaluation, reproducible ML workflows</span></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap rv">
+    <div class="head"><h2>Education</h2><span class="rule"></span><span class="tag mono">&amp; certifications</span></div>
+    <div class="edu">
+      <div>
+        <span class="when mono" style="color:var(--muted)">Sep 2023 &rarr; Nov 2026</span>
+        <h3 style="margin-top:10px">M.Sc. Information Technology</h3>
+        <p class="org">TH Ostwestfalen-Lippe, Lemgo</p>
+        <p>Focus on AI software development, industrial software engineering, machine learning, IT security, databases, IoT and usability engineering.</p>
+      </div>
+      <div>
+        <span class="when mono" style="color:var(--muted)">Aug 2018 &rarr; Aug 2022</span>
+        <h3 style="margin-top:10px">B.Sc. Cloud Computing &amp; Big Data</h3>
+        <p class="org">Reva University, Bengaluru</p>
+        <p>Focus on cloud computing, software engineering, automation and databases. Published a survey paper on cloud deployment models and services.</p>
+      </div>
+    </div>
+    <div class="certs">
+      <span class="mono" style="color:var(--muted)">Certifications</span>
+      <ul>
+        <li>Azure Administrator Associate</li>
+        <li>MTA Azure Fundamentals</li>
+        <li>Microsoft Security Fundamentals</li>
+        <li>AWS Certified Cloud Practitioner</li>
+        <li>AWS Cloud Accreditations</li>
+        <li>STAR Certified AI &amp; ML Professional</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap rv">
+    <h2>Looking for my next role in perception and ML.</h2>
+    <p>Open to AI, machine learning and computer vision roles across Germany, and happy to relocate. If you think there is a fit, the fastest way to reach me is email.</p>
+    <div class="lines">
+      <a class="line" href="mailto:saikalyaniyerrasani@gmail.com">
+        <span class="mono" style="color:var(--muted)">Email</span>
+        <span class="val">saikalyaniyerrasani@gmail.com</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="line" href="tel:+4917632810971">
+        <span class="mono" style="color:var(--muted)">Phone</span>
+        <span class="val">+49 176 32810971</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <!-- Replace the href below with your full LinkedIn profile URL -->
+      <a class="line" href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener">
+        <span class="mono" style="color:var(--muted)">LinkedIn</span>
+        <span class="val">Sai Kalyani Yerrasani</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="line" href="https://github.com/Saikalyani-Y" target="_blank" rel="noopener">
+        <span class="mono" style="color:var(--muted)">GitHub</span>
+        <span class="val">Saikalyani-Y</span>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap mono">
+      <span>Bielefeld, Germany</span>
+      <span>Built by hand, 2026</span>
+    </div>
+  </footer>
+</section>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll reveal */
+  var rv = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window) || reduce){
+    rv.forEach(function(e){e.classList.add('in');});
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+    },{threshold:0.12});
+    rv.forEach(function(e){io.observe(e);});
+  }
+
+  /* fused point cloud */
+  var c = document.getElementById('cloud');
+  if(!c) return;
+  var ctx = c.getContext('2d');
+  var W=0,H=0,dpr=1;
+
+  var css = getComputedStyle(document.documentElement);
+  var LIDAR = css.getPropertyValue('--lidar').trim() || '#1F4FFF';
+  var RADAR = css.getPropertyValue('--radar').trim() || '#E1007A';
+  var FUSED = css.getPropertyValue('--fused').trim() || '#7A2BE8';
+  var MUTED = '#5A6472';
+
+  var PIVOT = 20;
+  var pts = [];
+  var boxes = [
+    {x:-3.6, z:14.0, w:1.9, h:1.6, d:4.3, label:'car'},
+    {x: 3.2, z:22.5, w:2.1, h:2.4, d:5.6, label:'truck'},
+    {x:-1.0, z:30.0, w:0.7, h:1.8, d:0.7, label:'person'}
+  ];
+
+  function rnd(a,b){return a+Math.random()*(b-a);}
+
+  function build(){
+    pts = [];
+    /* LiDAR ground rings */
+    for(var r=6;r<=38;r+=1.55){
+      var n = Math.round(r*7);
+      for(var i=0;i<n;i++){
+        var a = -1.05 + (i/(n-1))*2.10;
+        pts.push({x:Math.sin(a)*r, y:-1.65+rnd(-0.03,0.03), z:Math.cos(a)*r, m:0});
+      }
+    }
+    /* points on each object */
+    boxes.forEach(function(b){
+      for(var i=0;i<110;i++){
+        pts.push({
+          x:b.x+rnd(-b.w/2,b.w/2),
+          y:-1.65+rnd(0,b.h),
+          z:b.z+rnd(-b.d/2,b.d/2),
+          m:0
+        });
+      }
+      for(var j=0;j<9;j++){
+        pts.push({x:b.x+rnd(-0.5,0.5), y:-1.65+b.h*rnd(0.25,0.7), z:b.z+rnd(-0.6,0.6), m:1});
+      }
+    });
+    /* sparse radar clutter */
+    for(var k=0;k<44;k++){
+      pts.push({x:rnd(-16,16), y:-1.65+rnd(0,2.6), z:rnd(7,40), m:1});
+    }
+  }
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    var r = c.getBoundingClientRect();
+    W = r.width; H = r.height;
+    c.width = Math.round(W*dpr); c.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  var mx = 0;
+  window.addEventListener('mousemove', function(e){
+    mx = (e.clientX/window.innerWidth - 0.5)*2;
+  });
+
+  function project(p, yaw){
+    var dx = p.x, dz = p.z - PIVOT;
+    var cs = Math.cos(yaw), sn = Math.sin(yaw);
+    var rx = dx*cs - dz*sn;
+    var rz = dx*sn + dz*cs;
+    var z = rz + PIVOT;
+    if(z < 2.2) return null;
+    var f = Math.max(W, 380)*0.78;
+    return {sx: W/2 + f*rx/z, sy: H*0.60 - f*p.y/z, z:z};
+  }
+
+  function draw(t){
+    var yaw = 0.16*Math.sin(t*0.00016) + mx*0.07;
+    ctx.clearRect(0,0,W,H);
+
+    for(var i=0;i<pts.length;i++){
+      var pr = project(pts[i], yaw);
+      if(!pr) continue;
+      if(pr.sx < -40 || pr.sx > W+40) continue;
+      var fade = 1 - (pr.z-4)/42;
+      if(fade < 0.08) fade = 0.08;
+      if(fade > 1) fade = 1;
+      var rad = pts[i].m ? 1.9 : Math.max(0.55, 14/pr.z);
+      ctx.globalAlpha = pts[i].m ? Math.min(0.95, fade+0.25) : fade*0.8;
+      ctx.fillStyle = pts[i].m ? RADAR : LIDAR;
+      ctx.beginPath();
+      ctx.arc(pr.sx, pr.sy, rad, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    /* detection boxes over fused clusters */
+    ctx.lineWidth = 1;
+    ctx.font = '500 10px "IBM Plex Mono", monospace';
+    boxes.forEach(function(b, idx){
+      var minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9,ok=false;
+      for(var a=0;a<2;a++)for(var bb=0;bb<2;bb++)for(var cc=0;cc<2;cc++){
+        var corner = {x:b.x+(a?b.w/2:-b.w/2), y:-1.65+(bb?b.h:0), z:b.z+(cc?b.d/2:-b.d/2)};
+        var pr = project(corner, yaw);
+        if(!pr) continue;
+        ok = true;
+        if(pr.sx<minx)minx=pr.sx; if(pr.sx>maxx)maxx=pr.sx;
+        if(pr.sy<miny)miny=pr.sy; if(pr.sy>maxy)maxy=pr.sy;
+      }
+      if(!ok) return;
+      var pad = 5;
+      minx-=pad; maxx+=pad; miny-=pad; maxy+=pad;
+      var w = maxx-minx, h = maxy-miny;
+      var cl = Math.min(16, w*0.32, h*0.32);
+      ctx.strokeStyle = FUSED;
+      ctx.globalAlpha = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(minx, miny+cl); ctx.lineTo(minx, miny); ctx.lineTo(minx+cl, miny);
+      ctx.moveTo(maxx-cl, miny); ctx.lineTo(maxx, miny); ctx.lineTo(maxx, miny+cl);
+      ctx.moveTo(maxx, maxy-cl); ctx.lineTo(maxx, maxy); ctx.lineTo(maxx-cl, maxy);
+      ctx.moveTo(minx+cl, maxy); ctx.lineTo(minx, maxy); ctx.lineTo(minx, maxy-cl);
+      ctx.stroke();
+      ctx.globalAlpha = 0.75;
+      ctx.fillStyle = MUTED;
+      ctx.fillText(b.label + '  ' + [0.94,0.91,0.88][idx].toFixed(2), minx, miny-7);
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  build();
+  resize();
+  window.addEventListener('resize', function(){ resize(); });
+
+  if(reduce){
+    draw(0);
+  } else {
+    var start = performance.now();
+    (function loop(now){
+      draw(now-start);
+      requestAnimationFrame(loop);
+    })(start);
+  }
+})();
+</script>
+</body>
+</html>
